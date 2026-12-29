@@ -6,4 +6,6 @@ The VibePit website (`index.html`, the setup guide in `setup.html` and the relea
 
 No source code lives here. Releases are built and published by the app's own (private) repository: pushing a version tag there builds both disk images and creates the release here. The Download buttons on the site point at `releases/latest/download/…`, so they always serve the newest version.
 
+`DESIGN.md` says how the site is designed and what was checked. `demo.html`, `demo-app.html` and `trailer/` show version 1 of the app and are no longer linked.
+
 `.github/workflows/pages.yml` publishes the site with GitHub Pages on every push to `main`.

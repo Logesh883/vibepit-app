@@ -147,33 +147,36 @@ footer a { color: var(--muted); }
 .theming, .theming *, .theming *::before, .theming *::after { transition-property: background-color, color, border-color, fill !important; transition-duration: .4s !important; transition-delay: 0s !important; }
 @media (max-width: 560px) { .bar nav { gap: 14px; } .bar nav a[aria-current] { display: none; } .bar .brand { font-size: 0; gap: 0; } }
 </style>
+<link rel="stylesheet" href="site.css?v=1">
 <script>try{var t=localStorage.getItem("vp-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="theme.js?v=2" defer></script>
+<script src="theme.js?v=3" defer></script>
+<style>.layout { max-width: 1240px; } .ver .shot { max-width: 620px; margin: 28px 0 36px; }</style>
 </head>
 <body>
 
-<header class="wrap bar">
-  <a class="brand" href="index.html"><img src="vibepit-logo.png" alt="">VibePit</a>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="index.html#features">Features</a>
-    <a href="demo.html">Tour</a>
+<header class="top-bar"><div class="wrap bar">
+  <a class="brand" href="index.html"><img src="vibepit-logo.png" alt="" width="34" height="34">VibePit</a>
+  <button type="button" class="menu-b" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  <nav id="nav" aria-label="Site">
+    <a href="index.html#features">What it does</a>
+    <a href="index.html#requests">Requests</a>
+    <a href="index.html#phone">Phone and Teams</a>
     <a href="setup.html">Setup guide</a>
-    <a href="release-notes.html" aria-current="page">Release notes</a>
-    <button type="button" class="theme" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a href="release-notes.html" aria-current="page">What’s new</a>
+    <button type="button" class="theme" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <a class="btn small dl" href="https://github.com/Logesh883/vibepit-app/releases/latest/download/VibePit-arm64.dmg">Download</a>
   </nav>
-</header>
+</div></header>
 
-<main>
+<main id="main">
   <div class="wrap top">
     <p class="eyebrow">Release notes</p>
-    <h1>VibePit 1.2. <em>The pit wall for vibe coders.</em></h1>
-    <p class="lede">VibePit 1.2 brings your phone along from anywhere, on Wi-Fi or mobile data, with no QR code after the first time. Teams messages can set Claude to work, and the Chat warns you before a long conversation gets expensive to carry on.</p>
+    <h1>What’s new in VibePit 2.0</h1>
+    <p class="lede">VibePit is redesigned, and everything is in its own window now: Claude’s terminals, a code editor, your sites and the work people ask you for. You no longer need VS Code. Voice is gone: VibePit is typed to only.</p>
     <div class="get">
       <a class="btn dl" href="https://github.com/Logesh883/vibepit-app/releases/latest/download/VibePit-arm64.dmg">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>
-        Download VibePit 1.2
+        Download VibePit 2.0
       </a>
       <p class="meta"><span id="dlChip">Apple silicon</span> · macOS 12 or later · free · <a id="dlOther" href="https://github.com/Logesh883/vibepit-app/releases/latest/download/VibePit-x86_64.dmg">Intel Mac?</a></p>
     </div>
@@ -182,6 +185,11 @@ footer a { color: var(--muted); }
   <div class="wrap layout">
     <nav class="toc" aria-label="Versions">
       <p class="eyebrow">Versions</p>
+      <a href="#v2-0-0">VibePit 2.0 <span>Dec 2026</span></a>
+      <a class="sub" href="#new-2-0">New</a>
+      <a class="sub" href="#improved-2-0">Improvements</a>
+      <a class="sub" href="#fixed-2-0">Fixes</a>
+      <a class="sub" href="#known-2-0">Before you update</a>
       <a href="#v1-2-0">VibePit 1.2 <span>Oct 2026</span></a>
       <a class="sub" href="#phone-1-2">On your phone, from anywhere</a>
       <a class="sub" href="#rules-1-2">Teams rules and the cache countdown</a>
@@ -207,6 +215,59 @@ footer a { color: var(--muted); }
     </nav>
 
     <div>
+      <article class="ver" id="v2-0-0">
+        <div class="vhead">
+          <p class="tag"><b>2.0.0</b><span>Released 29 December 2026</span></p>
+          <h2>One window for all of it</h2>
+          <p>VibePit is redesigned, and everything is in its own window now: Claude’s terminals, a code editor, your sites and the work people ask you for. You no longer need VS Code. Voice is gone: VibePit is typed to only.</p>
+        </div>
+        <figure class="shot"><img src="img/chat-dark.webp" width="1600" height="1480" alt="A finished answer in VibePit’s Chat: a headline, before and after pictures, and the files that changed" loading="lazy"></figure>
+
+        <section class="group" id="new-2-0">
+          <h3>New</h3>
+          <div class="items">
+            <div><b>A new design</b><p>One column holds every place and every open chat. Pick Minimal or Glass, each dark or light, and turn the motion down if you like.</p></div>
+            <div><b>Its own terminals</b><p>Claude’s own screen and plain terminals for the project are beside the Chat. They go on while the window is closed. VS Code isn’t needed any more.</p></div>
+            <div><b>The Code view</b><p>Tabs, search in files, line by line reading, and what changed: not committed, on the branch or in a pull request. Make, rename, move and delete files, and paste pictures into folders.</p></div>
+            <div><b>Requests</b><p>Type in what’s wanted, or let it come from Teams. Claude reads the project and writes a plan. After your OK it works in a copy on a branch of its own, and it can’t push or merge. You merge, push for a pull request, ask for changes or throw it away.</p></div>
+            <div><b>Browser</b><p>Your projects’ sites open in tabs, on their own or beside a chat. Send a picture of the page, or its errors, to Claude. On a Mac it shows the sites on your own computer.</p></div>
+            <div><b>Pictures where you work</b><p>What Claude looks at or takes shows in its answer and under the terminal.</p></div>
+            <div><b>A Tasks board</b><p>To do, In progress and Done, for every project or one. Start hands a task to Claude.</p></div>
+          </div>
+        </section>
+
+        <section class="group" id="improved-2-0">
+          <h3>Improvements</h3>
+          <div class="items">
+            <div><b>The Chat reads downwards</b><p>Your message, then what Claude did as a small bar, then the answer with its headline first.</p></div>
+            <div><b>Teams rules follow the conversation</b><p>A message is read with both sides of the chat before it. A question about a review is answered in the conversation that did the review. If it isn’t clear which pull request someone means, they’re asked.</p></div>
+            <div><b>Closing a chat ends only that chat</b><p>It leaves at once and can be reopened. It asks first if Claude is still working.</p></div>
+            <div><b>The mode is the real one</b><p>The message box shows the mode Claude is really in.</p></div>
+            <div><b>A smaller app</b><p>With the speech models gone, its Python packages take 31 MB instead of 70.</p></div>
+          </div>
+        </section>
+
+        <section class="group" id="fixed-2-0">
+          <h3>Fixes</h3>
+          <div class="items">
+            <div><b>Switching mode in a new chat</b><p>It no longer closes the chat before your first message.</p></div>
+            <div><b>Messages sent while Claude works</b><p>Each shows once, with its time and picture.</p></div>
+            <div><b>Buttons always in view</b><p>On Requests and Browser, the bottom of the page is no longer cut off while a Claude waits for your answer.</p></div>
+          </div>
+        </section>
+
+        <section class="group" id="known-2-0">
+          <h3>Before you update</h3>
+          <div class="items">
+            <div><b>Voice is gone</b><p>The microphone, the wake word, dictation and reading aloud were removed. If you rely on them, stay on 1.2.</p></div>
+            <div><b>VS Code tabs</b><p>New Claude chats open in VibePit. You can remove its old VS Code extension.</p></div>
+            <div><b>Windows</b><p>There’s no Windows download yet.</p></div>
+            <div><b>Opening it the first time</b><p>macOS may say it can’t check the app. Open System Settings, then Privacy &amp; Security, and press Open Anyway. You only do this once.</p></div>
+          </div>
+        </section>
+
+      </article>
+
       <article class="ver" id="v1-2-0">
         <div class="vhead">
           <p class="tag"><b>1.2.0</b><span>Released 29 October 2026</span></p>
@@ -552,29 +613,7 @@ footer a { color: var(--muted); }
   </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>VibePit · Not affiliated with Anthropic</span>
-    <span><a href="demo.html">Tour</a> · <a href="setup.html">Setup guide</a> · <a href="https://github.com/Logesh883/vibepit-app/releases">All downloads</a></span>
-  </div>
-</footer>
+<footer><div class="wrap"><span>VibePit 2.0. Not affiliated with Anthropic.</span><nav aria-label="More"><a href="setup.html">Setup guide</a><a href="release-notes.html">What’s new</a><a href="https://github.com/Logesh883/vibepit-app/releases">All downloads</a></nav></div></footer>
 
-<script>
-// Intel Macs get the Intel download first (as on index.html). Chrome and Edge can tell; Safari
-// and Firefox can't, so they keep Apple silicon with the Intel link beside it.
-(async () => {
-  const base = "https://github.com/Logesh883/vibepit-app/releases/latest/download/";
-  try {
-    const ua = navigator.userAgentData;
-    if (!ua || !ua.getHighEntropyValues) return;
-    const { architecture, platform } = await ua.getHighEntropyValues(["architecture"]);
-    if (platform !== "macOS" || architecture !== "x86") return;
-    document.querySelectorAll("a.dl").forEach((a) => { a.href = base + "VibePit-x86_64.dmg"; });
-    document.getElementById("dlChip").textContent = "Intel";
-    const other = document.getElementById("dlOther");
-    other.textContent = "Apple silicon?"; other.href = base + "VibePit-arm64.dmg";
-  } catch (e) { /* keep the default */ }
-})();
-</script>
 </body>
 </html>

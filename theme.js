@@ -16,7 +16,7 @@
       if (img.getAttribute("src") !== src) img.setAttribute("src", src);
     });
     document.querySelectorAll("iframe").forEach(frame);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? "#0e0f11" : "#f7f6f3");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? "#08090b" : "#ecedf2");
     document.querySelectorAll(".theme").forEach((b) => {
       b.setAttribute("aria-label", t === "dark" ? "Switch to the light theme" : "Switch to the dark theme");
       b.title = b.getAttribute("aria-label");
@@ -70,4 +70,28 @@
     try { await navigator.clipboard.writeText(PAGE); say("Link copied. Open it on your Mac to download."); }
     catch (err) { say("Open " + PAGE.replace("https://", "") + " on your Mac."); }
   });
+})();
+
+// The bar: its line once the page is scrolled, and the menu on a small screen
+(() => {
+  const top = document.querySelector(".top-bar"), b = document.querySelector(".menu-b"), nav = document.getElementById("nav"); if (!top || !b) return;
+  const line = () => top.classList.toggle("off", scrollY > 8); addEventListener("scroll", line, {passive: true}); line();
+  const open = (on) => { nav.classList.toggle("open", on); b.setAttribute("aria-expanded", on); };
+  b.addEventListener("click", () => open(!nav.classList.contains("open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) open(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { open(false); b.focus(); } });
+})();
+
+// Intel Macs get the Intel download first. Chrome and Edge can tell; Safari and Firefox can't, so
+// they keep Apple silicon with the Intel link beside it.
+(async () => {
+  const base = "https://github.com/Logesh883/vibepit-app/releases/latest/download/";
+  try {
+    const ua = navigator.userAgentData; if (!ua?.getHighEntropyValues) return;
+    const {architecture, platform} = await ua.getHighEntropyValues(["architecture"]);
+    if (platform !== "macOS" || architecture !== "x86") return;
+    document.querySelectorAll("a.dl").forEach((a) => { a.href = base + "VibePit-x86_64.dmg"; });
+    const chip = document.getElementById("dlChip"), other = document.getElementById("dlOther"); if (!chip) return;
+    chip.textContent = "Intel"; other.textContent = "Apple silicon?"; other.href = base + "VibePit-arm64.dmg";
+  } catch (e) { /* keep the default */ }
 })();

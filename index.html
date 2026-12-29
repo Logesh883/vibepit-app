@@ -21,11 +21,28 @@ main > section { padding-block: clamp(56px, 6.6vw, 96px); }
 .crop { overflow: hidden; } .crop img { width: auto; max-width: none; height: 100%; margin-left: var(--x, 0); }
 h2 { font-size: clamp(32px, 4.3vw, 54px); line-height: 1.05; font-weight: 640; }
 .say { max-width: 56ch; margin-top: 18px; color: var(--dim); font-size: clamp(17px, 1.5vw, 19.5px); }
-/* first view: what it is, then the board, working */
-main > .hero { padding-block: clamp(36px, 5vw, 68px) clamp(48px, 6vw, 88px); }
-.hero-t { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 88px); align-items: end; }
-h1 { font-size: clamp(44px, 6.6vw, 92px); line-height: .98; font-weight: 660; letter-spacing: -.05em; }
-.hero-t .say { margin: 0; } .get { margin-top: 24px; } .hero .fine { margin-top: 14px; }
+/* the story: its screens are drawn by wall.js behind this text. Without it each part has its picture */
+.top-bar { background: color-mix(in srgb, var(--ground) 84%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.story { position: relative; margin-top: -73px; } .view { display: none; }
+main .beat { padding-block: clamp(48px, 6vw, 88px); } main .beat.first { padding-top: 130px; }
+.beat .in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 76px); align-items: center; } .beat.first .in, .beat.last .in { grid-template-columns: minmax(0, 1fr); }
+h1 { font-size: clamp(44px, 6.5vw, 104px); line-height: .95; font-weight: 660; letter-spacing: -.055em; } .beat.last h2 { font-size: clamp(42px, 7vw, 104px); line-height: .96; letter-spacing: -.055em; }
+.beat h2 { font-size: clamp(32px, 3.7vw, 56px); } .beat .get { margin-top: 24px; } .beat .say { max-width: 40ch; }
+.first .copy { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 76px); align-items: end; } .first .say { margin: 0; } .first .get { gap: 12px 20px; }
+.answer { margin-top: 26px; min-width: 210px; } .answer.done { background: none; border-color: var(--good); color: var(--good) !important; } .story:not(.live) .answer { display: none; }
+.shot.tall { justify-self: center; max-width: 300px; border-width: 7px; border-color: var(--card2); border-radius: 44px; } .still { overflow: hidden; border-radius: 26px; }
+.live .view { position: sticky; top: 0; display: block; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; } .view canvas { display: block; width: 100%; height: 100%; animation: come .5s var(--glide); } @keyframes come { from { opacity: 0; } }
+.live .beat { position: relative; height: 175vh; padding: 0 !important; } .live .beat.first { height: 100vh; min-height: 620px; } .live .beat.last { height: 100vh; }
+.live .in { position: sticky; top: 0; display: block; height: 100vh; height: 100svh; } .live .copy { position: absolute; left: max(24px, env(safe-area-inset-left, 0px)); right: 24px; top: 50%; width: min(29vw, 400px); transform: translateY(-50%); }
+.live #requests .copy { left: auto; right: 24px; } .live .first .copy, .live .last .copy { top: clamp(104px, 15vh, 170px); width: auto; transform: none; }
+.live .beat figure { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); border: 0; }
+@media (max-aspect-ratio: 95/100) {
+  .live .copy, .live #requests .copy { left: 20px; right: 20px; top: auto; bottom: max(28px, 5svh); width: auto; transform: none; } .live .first .copy, .live .last .copy { top: 100px; bottom: auto; }
+  .live .beat h2 { font-size: clamp(30px, 8vw, 50px); } .live .last h2 { font-size: clamp(42px, 11vw, 80px) !important; } .live .copy .say { margin-top: 12px; } .live .copy .facts { margin-top: 16px; gap: 6px; } .live .answer { margin-top: 18px; }
+}
+@media (max-aspect-ratio: 95/100) and (max-height: 760px) { .live .copy .facts { display: none; } }
+@media (max-width: 960px) { .beat .in, .first .copy { grid-template-columns: minmax(0, 1fr); } }
+/* the board you can answer */
 .wall { margin-top: clamp(32px, 4vw, 52px); overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--bg); box-shadow: var(--lift); }
 .wall-h { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 104px; padding: 20px 28px; }
 .wall-h p { font-size: clamp(24px, 3vw, 38px); line-height: 1.08; font-weight: 640; letter-spacing: -.04em; } .wall-h em { font-style: normal; } .wall-h .you { color: var(--warn); } .wall-h .on { color: var(--work); } .wall-h .ok { color: var(--good); }
@@ -39,7 +56,6 @@ h1 { font-size: clamp(44px, 6.6vw, 92px); line-height: .98; font-weight: 660; le
 .lane .won { position: absolute; inset: 0; color: var(--text); background: var(--flag) 0 0 / 22px 22px; pointer-events: none; clip-path: inset(0 100% 0 0); }
 .q { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 6px 0 8px; } .q[hidden] { display: none; }
 .q p { flex: 1 1 320px; font-size: 16px; } .q p code { background: var(--bg); } .q div { display: flex; gap: 8px; } .q .btn { min-height: 46px; min-width: 76px; padding: 0 20px; border-radius: 14px; font-size: 16px; }
-.wall-n { margin-top: 14px; }
 /* the whole app, in its looks */
 .stage { position: relative; margin-top: clamp(28px, 4vw, 48px); } .stage img, .wide img { width: 100%; } .stage img + img { position: absolute; inset: 0; }
 .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
@@ -48,27 +64,19 @@ h1 { font-size: clamp(44px, 6.6vw, 92px); line-height: .98; font-weight: 660; le
 /* text beside a picture */
 .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 76px); align-items: center; } .pair.flip { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); } .pair + .pair { margin-top: clamp(72px, 10vw, 136px); } .pair h2 { font-size: clamp(30px, 3.4vw, 44px); }
 .facts { display: grid; gap: 10px; margin-top: 24px; list-style: none; } .facts li { position: relative; padding-left: 26px; color: var(--dim); } .facts li::before { content: ""; position: absolute; left: 0; top: .52em; width: 7px; height: 7px; border: solid var(--accent); border-width: 2px 2px 0 0; transform: rotate(45deg); }
-/* requests: four steps, two of them yours */
 .band { border-block: 1px solid var(--line); background: var(--bg); }
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: clamp(32px, 4vw, 56px); list-style: none; }
-.steps li { position: relative; padding: 30px 26px 0 0; color: var(--dim); font-size: 16px; } .steps li::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--line); } .steps li::after { content: ""; position: absolute; left: 0; top: 0; width: 16px; height: 16px; border: 3px solid var(--dim); border-radius: 50%; background: var(--bg); } .steps .mine::after { border-color: var(--warn); background: var(--warn); }
-.steps b { display: block; margin-bottom: 4px; color: var(--text); font-size: 18.5px; font-weight: 620; letter-spacing: -.02em; }
-.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 52px); } .duo figcaption { margin-top: 14px; color: var(--dim); font-size: 15.5px; } .duo .shot { border-radius: 16px; }
 .wide { margin-top: clamp(28px, 4vw, 48px); }
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(24px, 4vw, 56px); margin-top: 36px; } .three h3 { margin-bottom: 6px; font-size: 19px; font-weight: 620; letter-spacing: -.02em; } .three p { color: var(--dim); font-size: 16px; }
-/* phone and Teams */
-.phones { display: flex; align-items: flex-start; justify-content: center; gap: 28px; } .phones .shot { flex: 0 1 290px; border-width: 7px; border-color: var(--card2); border-radius: 44px; } .phones .shot + .shot { margin-top: 64px; }
+/* Teams */
 .talk { display: grid; gap: 10px; padding: clamp(18px, 2.6vw, 34px); border: 1px solid var(--line); border-radius: 26px; background: var(--bg); box-shadow: var(--lift); list-style: none; }
 .talk li { max-width: 84%; padding: 13px 18px; border-radius: 18px 18px 18px 5px; background: var(--card2); font-size: 16px; line-height: 1.5; } .talk .me { justify-self: end; border-radius: 18px 18px 5px 18px; background: var(--accent); color: var(--on-accent); } .talk small { display: block; margin-bottom: 2px; font-size: 13.5px; font-weight: 600; opacity: .86; } .talk .none { justify-self: center; padding: 4px 0; background: none; color: var(--dim); font-size: 14.5px; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 76px); } .split h2 { font-size: clamp(30px, 3.4vw, 44px); }
 .split ol { display: grid; gap: 22px; padding-left: 26px; } .split ol li { padding-left: 8px; color: var(--dim); } .split ol b { display: block; color: var(--text); font-size: 19px; font-weight: 620; letter-spacing: -.02em; } .split li::marker { color: var(--accent); font-weight: 640; }
 .end { display: grid; justify-items: start; gap: 24px; } .end h2 { max-width: 14ch; font-size: clamp(40px, 6vw, 80px); letter-spacing: -.05em; line-height: 1; } .end .get { margin: 0; }
-@media (max-width: 960px) { .hero-t, .pair, .pair.flip, .split { grid-template-columns: minmax(0, 1fr); } .pair.flip > :first-child { order: 2; } .steps { grid-template-columns: 1fr 1fr; gap: 32px 0; } .three { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .hero-t, .pair, .pair.flip, .split { grid-template-columns: minmax(0, 1fr); } .pair.flip > :first-child { order: 2; } }
 @media (max-width: 700px) {
   .lane { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 14px; padding: 14px 18px; } .lane .mono { width: 44px; height: 44px; } .lane .last { grid-column: 2 / -1; grid-row: 2; } .lane .st { font-size: 14px; } .q { grid-column: 1 / -1; } .q p { flex-basis: 100%; } .q div, .q .btn { flex: 1; } .wall-h { min-height: 96px; padding: 18px; } .wall { border-radius: 22px; }
-  .duo { grid-template-columns: minmax(0, 1fr); gap: 36px; } .steps { grid-template-columns: 1fr; } .steps li { padding: 0 0 0 32px; } .steps li::before { left: 7px; right: auto; top: 8px; bottom: -32px; width: 2px; height: auto; } .steps li:last-child::before { display: none; } .steps li::after { top: 6px; }
   .crop { aspect-ratio: 1 / 1.08; } .crop img, .stage.crop img { width: auto; max-width: none; height: 100%; margin-left: var(--m, -24%); }
-  .stage.crop img + img { inset: 0 auto auto 0; } .phones { gap: 14px; } .phones .shot { border-width: 5px; border-radius: 28px; } .phones .shot + .shot { margin-top: 36px; } .talk li { max-width: 92%; } .hero .btn { width: 100%; } .seg { width: 100%; } .seg button { flex: 1 1 40%; }
+  .stage.crop img + img { inset: 0 auto auto 0; } .talk li { max-width: 92%; } .first .btn { width: 100%; } .seg { width: 100%; } .seg button { flex: 1 1 40%; }
 }
 </style>
 <noscript><style>.wall, .wall-n, .seg { display: none; }</style></noscript>
@@ -89,23 +97,39 @@ h1 { font-size: clamp(44px, 6.6vw, 92px); line-height: .98; font-weight: 660; le
   </nav>
 </div></header>
 <main id="main">
-<section class="hero wrap" aria-labelledby="h">
-  <div class="hero-t">
+<div class="story">
+  <div class="view" aria-hidden="true"><canvas id="wallView"></canvas></div>
+  <section class="beat first" aria-labelledby="h"><div class="in wrap"><div class="copy">
     <h1 id="h">The pit wall for vibe coders.</h1>
-    <div>
-      <p class="say">Run several Claude Code sessions at once. VibePit shows what each one is doing and puts the one that needs you first.</p>
-      <div class="get"><a class="btn dl" href="https://github.com/Logesh883/vibepit-app/releases/latest/download/VibePit-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a></div>
-      <p class="fine">Free. macOS 12 or later, <span id="dlChip">Apple silicon</span>. <a id="dlOther" href="https://github.com/Logesh883/vibepit-app/releases/latest/download/VibePit-x86_64.dmg">Intel Mac?</a></p>
-    </div>
-  </div>
+    <div><p class="say">Run several Claude Code sessions at once. VibePit shows what each one is doing and puts the one that needs you first.</p>
+      <div class="get"><a class="btn dl" href="https://github.com/Logesh883/vibepit-app/releases/latest/download/VibePit-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a><p class="fine">Free. macOS 12 or later, <span id="dlChip">Apple silicon</span>. <a id="dlOther" href="https://github.com/Logesh883/vibepit-app/releases/latest/download/VibePit-x86_64.dmg">Intel Mac?</a></p></div></div>
+  </div><figure class="still"><img src="img/wall-dark.webp" width="1920" height="900" alt="Four screens side by side in a dark room, each showing a Claude Code session in VibePit, one with an amber light because it needs an answer, and a phone in front"></figure></div></section>
+  <section class="beat" id="features" aria-labelledby="b1"><div class="in wrap"><div class="copy">
+    <h2 id="b1">One needs you</h2><p class="say">Claude in ledger-api wants to run a command. You see exactly which, and answer right there. No hunting through terminals.</p><button type="button" class="btn answer" data-answer="1" data-before="Yes, run it" data-after="Done. It reports back." aria-pressed="false">Yes, run it</button><ul class="facts"><li>The answer starts with how it went</li><li>Then what it read, changed and ran</li></ul>
+  </div><figure class="shot"><img src="img/w-ask-dark.webp" width="1920" height="1200" loading="lazy" alt="Claude asks for permission to run a database command, with the buttons No, No and tell Claude, and Yes"></figure></div></section>
+  <section class="beat" id="requests" aria-labelledby="b2"><div class="in wrap"><div class="copy">
+    <h2 id="b2">Nothing changes until you say so</h2><p class="say">Priya writes in Teams that a discount is off. Claude reads the project and brings a plan. It starts when you approve.</p><button type="button" class="btn answer" data-answer="2" data-before="Approve and start" data-after="Approved. Ready to merge." aria-pressed="false">Approve and start</button><ul class="facts"><li>It works in a copy, on its own branch</li><li>It can’t push or merge. You do that</li><li>Your reply to Priya is written, too</li></ul>
+  </div><figure class="shot"><img src="img/w-plan-dark.webp" width="1920" height="1200" loading="lazy" alt="A plan for a discount that is taken off twice, with the button Approve and start"></figure></div></section>
+  <section class="beat" aria-labelledby="b3"><div class="in wrap"><div class="copy">
+    <h2 id="b3">See what it wrote</h2><p class="say">The project’s files, with every changed line marked. A file’s name in an answer opens it here.</p><ul class="facts"><li>Terminals beside it, for Claude and for you</li><li>A browser for the sites you’re building</li><li>Read a change line by line if you want to be sure</li></ul>
+  </div><figure class="shot"><img src="img/w-code-dark.webp" width="1920" height="1200" loading="lazy" alt="The Code view with a file open and its changed lines marked"></figure></div></section>
+  <section class="beat" id="phone" aria-labelledby="b4"><div class="in wrap"><div class="copy">
+    <h2 id="b4">Walk away from the desk</h2><p class="say">Link your phone once. After that it opens VibePit from anywhere, on Wi-Fi or mobile data, while your Mac is awake.</p><ul class="facts"><li>Answer Claude, send messages, stop a chat</li><li>Nothing to install: it opens in the browser</li><li>Sealed between phone and Mac. The relay can’t read it</li></ul>
+  </div><figure class="shot tall"><img src="img/phone-ask-dark.webp" width="1170" height="2532" loading="lazy" alt="VibePit on a phone: Claude asks to run a command, with big buttons for No and Yes"></figure></div></section>
+  <section class="beat last" aria-labelledby="b5"><div class="in wrap"><div class="copy">
+    <h2 id="b5">Take your place on the wall.</h2><div class="get"><a class="btn dl" href="https://github.com/Logesh883/vibepit-app/releases/latest/download/VibePit-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a><a class="btn line" href="setup.html">Read the setup guide</a></div>
+  </div></div></section>
+</div>
+
+<section class="wrap" aria-labelledby="tr">
+  <h2 id="tr">Try it: four Claudes, one of you</h2><p class="say">This is a small working model of VibePit’s Home, with sample projects. Answer the one that needs you and see what happens.</p>
   <div class="wall" id="wall">
     <div class="wall-h"><p id="wallSay" role="status">Claude <em class="you">needs you</em> in ledger-api</p><button type="button" class="btn line small" id="again" hidden>Start over</button></div>
     <ul id="lanes" style="margin:0"></ul>
   </div>
-  <p class="fine wall-n">Go on, answer it. This is a small working model of VibePit’s Home, with sample projects.</p>
 </section>
 
-<section class="wrap" id="features" aria-labelledby="f1">
+<section class="wrap" aria-labelledby="f1">
   <div class="head">
     <div><h2 id="f1">Home, in the look you like</h2><p class="say">Your open chats, today’s tasks, what waits for your OK and how much of your Claude plan is left. Minimal is ink and fine lines. Glass is the logo behind ribbed glass.</p></div>
     <div class="seg" id="looks" role="group" aria-label="The app’s look"><button type="button" data-look="dark-minimal">Minimal dark</button><button type="button" data-look="light-minimal">Minimal light</button><button type="button" data-look="dark-glass">Glass dark</button><button type="button" data-look="light-glass">Glass light</button></div>
@@ -113,42 +137,7 @@ h1 { font-size: clamp(44px, 6.6vw, 92px); line-height: .98; font-weight: 660; le
   <div class="stage shot crop" id="stage" style="--m:-34%"><img id="lookImg" src="img/look-dark-minimal.webp" width="2880" height="1800" alt="VibePit’s Home: a headline that says Claude needs you in ledger-api, a message box, and a list of four Claude sessions with how each is doing"></div>
 </section>
 
-<section class="wrap" aria-label="The Chat">
-  <div class="pair">
-    <div><h2>Answer without finding the terminal</h2><p class="say">When Claude wants to run something or has a question, it shows in the Chat with the command in full. Press Yes or No, or say what to do instead.</p>
-      <ul class="facts"><li>A notification tells you, wherever you are</li><li>The terminal shows it too, so answer in either</li><li>A command Claude asks you to run yourself is explained in plain words first</li></ul></div>
-    <figure class="shot"><img src="img/ask-dark.webp" width="1600" height="1380" loading="lazy" alt="Claude asks for permission to run a database command, with the buttons No, No and tell Claude, and Yes"></figure>
-  </div>
-  <div class="pair flip">
-    <figure class="shot"><img src="img/chat-dark.webp" width="1600" height="1480" loading="lazy" alt="A finished answer: a headline, a bar of what Claude read, changed and ran, pictures of the page before and after, and the files it changed"></figure>
-    <div><h2>Read the result first</h2><p class="say">Every answer starts with one line on how it went. The bar above it is what Claude did to get there: read, changed, ran. Pictures it took are right in the answer.</p>
-      <ul class="facts"><li>Reply to one answer, or branch it into a new chat</li><li>Close a chat and reopen it where it was</li><li>See how full a conversation is before it gets costly</li></ul></div>
-  </div>
-</section>
-
-<section class="band" id="requests" aria-labelledby="rq"><div class="wrap">
-  <h2 id="rq">Nothing changes until you say so</h2>
-  <p class="say">Requests are for the work people ask you for. Type one in, or let a Teams message become one. Claude does the reading and the work. The two decisions stay yours.</p>
-  <ol class="steps"><li><b>Someone asks</b>Claude reads the project. It can’t change files yet.</li><li class="mine"><b>You approve the plan</b>What’s wrong, the steps, the files and the risk.</li><li><b>Claude makes the change</b>In a copy, on its own branch. It can’t push or merge.</li><li class="mine"><b>You merge it</b>Or push it for a pull request, ask for changes, or throw it away.</li></ol>
-  <div class="duo">
-    <figure><div class="shot"><img src="img/plan-dark.webp" width="1600" height="1720" loading="lazy" alt="A plan in three steps for a due date on statements, marked low risk, with the button Approve and start"></div><figcaption>The plan, before any file changes.</figcaption></figure>
-    <figure><div class="shot"><img src="img/request-dark.webp" width="1600" height="1720" loading="lazy" alt="A finished change: checks pass, two files changed, a reply ready for Priya, and the button Merge into main"></div><figcaption>The change, with the reply to whoever asked.</figcaption></figure>
-  </div>
-</div></section>
-
-<section class="wrap" aria-labelledby="cd">
-  <h2 id="cd">The code is right there</h2>
-  <p class="say">You don’t need another editor open to see what Claude wrote. A file’s name in an answer opens it at the line.</p>
-  <figure class="shot wide crop" style="--m:-7%"><img src="img/code-dark.webp" width="2360" height="1520" loading="lazy" alt="The Code view: the project’s files on the left and total.ts open in the editor, with the changed lines marked"></figure>
-  <div class="three"><div><h3>Code</h3><p>Files in tabs, search, and what changed: not committed, on the branch, or in a pull request. Read it line by line if you want to be sure.</p></div><div><h3>Terminal</h3><p>Claude’s own screen, and plain terminals for the project. They keep running when you close the window.</p></div><div><h3>Browser</h3><p>The sites your projects run, beside the chat. Send a picture of the page, or its errors, straight to Claude.</p></div></div>
-</section>
-
-<section class="wrap" id="phone" aria-labelledby="ph">
-  <div class="pair">
-    <div><h2 id="ph">Walk away from the desk</h2><p class="say">Link your phone once with a QR code. After that it opens VibePit from anywhere, on Wi-Fi or mobile data, while your Mac is awake.</p>
-      <ul class="facts"><li>Send messages, answer Claude, stop a chat</li><li>Nothing to install: it runs in the phone’s browser</li><li>Sealed between your phone and your Mac. The relay in between can’t read it</li></ul></div>
-    <div class="phones"><div class="shot"><img src="img/phone-ask-dark.webp" width="1170" height="2532" loading="lazy" alt="VibePit on a phone: Claude asks to run a command, with big buttons for No and Yes"></div><div class="shot"><img src="img/phone-chat-dark.webp" width="1170" height="2532" loading="lazy" alt="VibePit on a phone: a conversation with Claude’s answers as headlines"></div></div>
-  </div>
+<section class="wrap" aria-label="Teams">
   <div class="pair flip" id="teams">
     <ul class="talk" aria-label="An example conversation in Teams"><li><small>Ravi</small>hey can you review PR 12</li><li class="me"><small>You, written by Claude</small>pay() crashes for guests and on an empty items list. Can you handle both? I’ll take another look after.</li><li><small>Ravi</small>why the empty list one? can that really happen?</li><li class="me"><small>You, written by Claude</small>Yes, it can. The docstring at the top of pay.py says items can be an empty list, and then the average divides by zero.</li><li><small>Ravi</small>thanks bro</li><li class="none">Needs no answer, so nothing is sent</li></ul>
     <div><h2>Reviews that hold a conversation</h2><p class="say">Write a rule, like “when Ravi asks for a review, do it”. Claude reviews the pull request and answers in Teams. Questions go back to the Claude that did the review.</p>
@@ -184,9 +173,10 @@ h1 { font-size: clamp(44px, 6.6vw, 92px); line-height: .98; font-weight: 660; le
   </div>
 </div></section>
 
-<section class="wrap end" aria-label="Download"><h2>Take your place on the wall.</h2><div class="get"><a class="btn dl" href="https://github.com/Logesh883/vibepit-app/releases/latest/download/VibePit-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a><a class="btn line" href="release-notes.html">What’s new in 2.0</a></div></section>
+<section class="wrap end" aria-label="Download"><h2>Four Claudes. One place to look.</h2><div class="get"><a class="btn dl" href="https://github.com/Logesh883/vibepit-app/releases/latest/download/VibePit-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Download for Mac</a><a class="btn line" href="release-notes.html">What’s new in 2.0</a></div></section>
 </main>
 <footer><div class="wrap"><span>VibePit 2.0. Not affiliated with Anthropic.</span><nav aria-label="More"><a href="setup.html">Setup guide</a><a href="release-notes.html">What’s new</a><a href="https://github.com/Logesh883/vibepit-app/releases">All downloads</a></nav></div></footer>
 <script src="home.js?v=1" defer></script>
+<script src="wall.js?v=1" defer></script>
 </body>
 </html>
